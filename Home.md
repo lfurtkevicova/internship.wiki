@@ -1,5 +1,7 @@
 ##  Internship
 ####   September 2015 - February 2016
-* week 1
-* week 2
-* ...
+* Issue 1: Grafický modeler (GRASS GIS, ArcGIS, QGIS)
+* Issue 2: Hydrologické modelovanie
+* Issue 3: Quantum GIS (školenie pre začiatočníkov)
+* Issue 4: GIS.lab
+* Issue 5: Python
