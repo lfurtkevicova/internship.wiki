@@ -9,10 +9,11 @@ __Teoretické východiská__
 
 __Vstupné dáta:__
 
-* povodia IV. rádu 
+* povodia IV. rádu: `povodi_IV`
 * využitie územia
-* HPJ = hlavné pôdne jednotky
-* KPJ = koplexný prieskum pôd 
+* HPJ = hlavné pôdne jednotky: `hpj`
+* KPJ = koplexný prieskum pôd: `kpj`
+* pomocné číselníky s hydrologickými skupinami pôd
 
 __Postup spracovania v GRASS GIS__:
 
