@@ -18,6 +18,7 @@ __Vstupné dáta:__
 __Postup spracovania v GRASS GIS__:
 
 zjednotenie hpj a kpp (union)
+
 `v.overlay ainput=hpj binput=kpp operator=or output=hpj_kpp`
 
 import ciselnikov
