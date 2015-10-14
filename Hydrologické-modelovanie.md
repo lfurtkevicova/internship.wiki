@@ -7,6 +7,8 @@ _Vstupné dáta:_
 3. HPJ = hlavné pôdne jednotky
 4. KPJ = koplexný prieskum pôd
 
+_Postup spracovania v GRASS GIS_:
+
 
 
 
