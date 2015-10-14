@@ -34,8 +34,11 @@ db.execute sql="alter table hpj_hydrsk add column HPJ_key int"
 db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)"
 ```
 
-- [x] 
+- [x] spojenie tabuliek pomocou kľúča, t.j. atribútu _HPJ_key_
+
 `v.db.join map=hpj_kpp column=a_HPJ other_table=hpj_hydrsk other_column=HPJ_key`
+
+- [x] ERROR ! ! !
 
 ```
 UPDATE hpj_kpp_1 SET HydrSk = (
