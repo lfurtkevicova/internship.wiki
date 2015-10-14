@@ -12,27 +12,29 @@ __Vstupné dáta:__
 * `povodi_IV` - povodia IV. rádu
 * `land_use` - využitie územia
 * `hpj` - hlavné pôdne jednotky
-* `kpj` - koplexný prieskum pôd
+* `kpj` - komplexný prieskum pôd
 * `hpj_hydrsk.dbf`,`sum_kpp2hydrsk.dbf` - pomocné číselníky s hydrologickými skupinami pôd
 
 __Postup spracovania v GRASS GIS__:
 
-zjednotenie hpj a kpp (union)
+- [x] zjednotenie hlavných pôdnych jednotiek a komplexného prieskumu pôd  (union)
 
 `v.overlay ainput=hpj binput=kpp operator=or output=hpj_kpp`
 
-import ciselnikov
+- [x] import čiselníkov
 ```
 db.in.ogr input=hpj_hydrsk.dbf output=hpj_hydrsk
 db.in.ogr input=sum_kpp2hydrsk.dbf output=kpp_hydrsk
 ```
 
-pridanie a editacia stlpca v AT hpj_hydrsk
+- [x] v atribútovej tabuľke hlavných pôdnych jednotiek je po importe dátový typ atribútu _double_; 
+je potrebné prekonvertovať ho na celočíselný typ _integer_ (kvôli spájaniu tabuliek a číselníkov pomocou _v.db.join_) - použitie __ALTER__ na vytvorenie atribútu a __UPDATE__ na naplnenie hodnôt atribútu
 ```
-db.execute sql="alter table hpj_hydrsk add column HPJ_key int
-db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)
+db.execute sql="alter table hpj_hydrsk add column HPJ_key int"
+db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)"
 ```
 
+- [x] 
 `v.db.join map=hpj_kpp column=a_HPJ other_table=hpj_hydrsk other_column=HPJ_key`
 
 ```
