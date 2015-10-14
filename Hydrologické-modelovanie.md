@@ -1,13 +1,20 @@
+__Zdroje__:
+
+* [Školení GRASS GIS pro pokročilé](http://training.gismentors.eu/grass-gis-pokrocily/hydrologie/scs-cn.html)
+* [Index of /~landa/gis-zp-skoleni](http://geo102.fsv.cvut.cz/~landa/gis-zp-skoleni/)
+
 #### 1. Metóda SCS CN 
 
-_Vstupné dáta:_
+__Teoretické východiská__
 
-1. povodia IV. rádu
-2. využitie územia
-3. HPJ = hlavné pôdne jednotky
-4. KPJ = koplexný prieskum pôd
+__Vstupné dáta:__
 
-_Postup spracovania v GRASS GIS_:
+* povodia IV. rádu
+* využitie územia
+* HPJ = hlavné pôdne jednotky
+* KPJ = koplexný prieskum pôd
+
+__Postup spracovania v GRASS GIS__:
 
 
 
