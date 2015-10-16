@@ -75,6 +75,13 @@ v.db.join map=hpj_kpp_land column=LU_HydrSk other_table=lu_cn other_column=LU_Hy
 ```
 4. 
 
+__Výstupné dáta:__
+
+* `hpj_kpp` - zjednotenie `hpj` a `kpp`
+* ``
+*
+*
+*
 
 
 _Poznámky:_
