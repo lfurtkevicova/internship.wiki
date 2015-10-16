@@ -27,8 +27,14 @@ db.in.ogr input=hpj_hydrsk.dbf output=hpj_hydrsk
 db.in.ogr input=sum_kpp2hydrsk.dbf output=kpp_hydrsk
 ```
 
-- [x] v atribútovej tabuľke hlavných pôdnych jednotiek je po importe dátový typ atribútu _double_; 
-je potrebné prekonvertovať ho na celočíselný typ _integer_ (kvôli spájaniu tabuliek a číselníkov pomocou _v.db.join_) - použitie __ALTER__ na vytvorenie atribútu a __UPDATE__ na naplnenie hodnôt atribútu
+- [x] prezretie importovaných číselníkov (tabuliek) v prostredí GRASS GIS
+```
+db.select table=hpj_hydrsk
+db.select table=kpp_hydrsk
+```
+
+- [x] v atribútovej tabuľke hlavných pôdnych jednotiek `hpj_hydrsk` je po importe dátový typ atribútu _HPJ_ ako _type:DOUBLE PRECISION_ (príkaz `db.describe table=hpj_hydrsk`); 
+je potrebné prekonvertovať ho na celočíselný typ, t.j. _type:INTEGER_ (kvôli spájaniu tabuliek a číselníkov pomocou _v.db.join_) - použitie __ALTER__ na vytvorenie atribútu _HPJ_key_ a __UPDATE__ na naplnenie hodnôt atribútu
 ```
 db.execute sql="alter table hpj_hydrsk add column HPJ_key int"
 db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)"
@@ -38,17 +44,25 @@ db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)"
 
 `v.db.join map=hpj_kpp column=a_HPJ other_table=hpj_hydrsk other_column=HPJ_key`
 
-- [x] ERROR ! ! !
+- [X] kontrola atribútov v tabuľke `hpj_kpp` po spojení (obsahuje stĺpce z číselníka)
+
+- [x] doplnenie chýbajúcich informácií o hydrologickej skupine (_HPJ_) pomocou `kpp_hydrsk`
 
 ```
-UPDATE hpj_kpp_1 SET HydrSk = (
-SELECT b.First_hydr FROM hpj_kpp_1 AS a JOIN kpp_hydrsk as b ON a.b_KPP = b.KPP
-) WHERE HydrSk IS NULL
+db.execute sql="UPDATE hpj_kpp_1 SET HydrSk = (
+SELECT b.First_hydr FROM hpj_kpp AS a JOIN kpp_hydrsk as b ON a.b_KPP = b.KPP
+) WHERE HydrSk IS NULL"
 ```
 
-`v.db.addcolumn map=hpj_kpp columns=HydrSk_key int`
+- [x] prezretie informácií v atribútovej tabuľke `hpj_kpp` (SQL Query BUILDER)
+
+`SELECT cat,a_HPJ,b_KPP,HydrSk FROM hpj_kpp_1` 
+
+- [] nastavenie farebnosti pre jednotlivé skupiny (kódy nemôžu byť použité, lebo modul v.colors podporuje iba celočíselné hodnoty, preto je potrebné vytvoriť nový atribút s jedinečnými hodnotami pre kódy)
 
 ```
+v.db.addcolumn map=hpj_kpp columns=HydrSk_key int
+
 update hpj_kpp_1 set HydrSk_key = 1 where HydrSk = 'A';
 update hpj_kpp_1 set HydrSk_key = 2 where HydrSk = 'AB';
 update hpj_kpp_1 set HydrSk_key = 3 where HydrSk = 'B';
