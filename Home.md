@@ -5,3 +5,4 @@
 * Issue 3: [Quantum GIS](wiki/Quantum-GIS) (školenie pre začiatočníkov)
 * Issue 4: [GIS.lab](wiki/GIS.lab)
 * Issue 5: [Python meetings](wiki/Python-meetings)
+* Issue 6: [Future](wiki/Furture) ¿?
