@@ -150,6 +150,19 @@ d.legend raster=hpj_kpp_land_rst lines=25,thin=2 at=0,85,0,0
 ```
 __OBR3: Kódy CN pre každú elementárnu plochu krajinnej pokrývky v záujmovom území__
 
+- [?] import a zjednotenie vrstvy povodí s vrstvou `hpj_kpp_land`
+
+```
+v.db.addcolumn map=hpj_kpp_land columns="vymera double"
+v.to.db map=hpj_kpp_land option=area columns=vymera
+
+v.db.addcolumn map=hpj_kpp_land columns="A double"
+v.db.update map=hpj_kpp_land column=A value="24.5 * (1000 / CN - 10)"
+
+v.db.addcolumn map=hpj_kpp_land columns="I_a double"
+v.db.update map=hpj_kpp_land column=I_a value="0.2 * A"
+```
+
 
 __Výstupné dáta:__
 
@@ -157,8 +170,3 @@ __Výstupné dáta:__
 * `hpj_kpp_land` - prienik `hpj_kpp` a `LandUse`
 * `hpj_kpp_rst` - raster s kódmi _HydrSk_ 
 * `hpj_kpp_land_rast` - raster s kódmi _CN_
-
-
-
-
-
