@@ -11,7 +11,8 @@ __Vstupné dáta:__
 
 * `hpj` - hlavné pôdne jednotky
 * `kpj` - komplexný prieskum pôd
-* `hpj_hydrsk.dbf`, `sum_kpp2hydrsk.dbf` - pomocné číselníky s hydrologickými skupinami pôd
+* `hpj_hydrsk.dbf`, `sum_kpp2hydrsk.dbf` - pomocné číselníky s hydrologickými skupinami 
+pôd
 * `Land_Use` - využitie územia
 * `povodi_IV` - povodia IV. rádu
 
@@ -27,8 +28,8 @@ db.in.ogr input=hpj_hydrsk.dbf output=hpj_hydrsk
 db.in.ogr input=sum_kpp2hydrsk.dbf output=kpp_hydrsk
 ```
 
-- [x] prezretie obsahu importovaných číselníkov (tabuliek) v prostredí GRASS GIS,
-      prípadne ich stĺpcov
+- [x] prezretie obsahu importovaných číselníkov (tabuliek) v prostredí GRASS GIS, 
+prípadne ich stĺpcov
 ```
 db.select table=hpj_hydrsk
 db.select table=kpp_hydrsk
@@ -37,8 +38,11 @@ db.columns table=hpj_hydrsk
 db.columns table=kpp_hydrsk
 ```
 
-- [x] v atribútovej tabuľke hlavných pôdnych jednotiek `hpj_hydrsk` je po importe dátový typ atribútu _HPJ_ ako _type:DOUBLE PRECISION_ (príkaz `db.describe table=hpj_hydrsk`); 
-je potrebné prekonvertovať ho na celočíselný typ, t.j. _type:INTEGER_ (kvôli spájaniu tabuliek a číselníkov pomocou _v.db.join_) - použitie __ALTER__ na vytvorenie atribútu _HPJ_key_ a __UPDATE__ na naplnenie hodnôt atribútu
+- [x] v atribútovej tabuľke hlavných pôdnych jednotiek `hpj_hydrsk` je po importe dátový 
+typ atribútu _HPJ_ ako _type:DOUBLE PRECISION_ (príkaz `db.describe table=hpj_hydrsk`); 
+je potrebné prekonvertovať ho na celočíselný typ, t.j. _type:INTEGER_ (kvôli spájaniu 
+tabuliek a číselníkov pomocou _v.db.join_) - použitie __ALTER__ na vytvorenie atribútu 
+_HPJ_key_ a __UPDATE__ na naplnenie hodnôt atribútu
 ```
 db.execute sql="alter table hpj_hydrsk add column HPJ_key int"
 db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)"
@@ -95,7 +99,8 @@ súbor `colors.txt`:
 
 - [x] nastavenie výpočtového regiónu (napr. `hpj_kpp`), konverzia 
 vektorovej vrstvy na rastrovú, priradenie farebnej škály a doplnenie 
-mimorámových údajov: legenda a mierka (_pozn.: vektorovú vrstvu konvertujeme kvôli tomu, lebo zobraziť legendu je možné len pre rastrové dáta_)
+mimorámových údajov: legenda a mierka (_pozn.: vektorovú vrstvu konvertujeme kvôli tomu, 
+lebo zobraziť legendu je možné len pre rastrové dáta_)
 
 ```
 g.region vector=hpj_kpp@SCS_CN
@@ -112,8 +117,7 @@ _Obr. 1: Hydrologické skupiny pôd (1:A, 2:AB, 3:B, 4:BC, 5:C, 6:CD a 7:D) pre 
 `v.overlay ainput=hpj_kpp binput=land_use operator=and output=hpj_kpp_land`
 
 - [x] pridanie stĺpca `LU_HydrSk` s informáciami o využití územia a hydrologickej 
-skupine pre každú elementárnu plochu 
-(hodnoty budú v tvare "VyužitieÚzemia_KodHydrologickejSkupiny", viď. obr)
+skupine pre každú elementárnu plochu (hodnoty budú v tvare "VyužitieÚzemia_KodHydrologickejSkupiny")
 
 `v.db.addcolumn map=hpj_kpp_land columns="LU_HydrSk text"`
 `db.execute sql="update hpj_kpp_land_1 set LU_HydrSk = b_LandUse || '_' || a_HydrSk"`
