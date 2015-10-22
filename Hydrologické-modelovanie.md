@@ -105,8 +105,10 @@ v.to.rast input=hpj_kpp@SCS_CN output=hpj_kpp_rst use=attr attribute_column=Hydr
 _Pozn.: vektorovú vrstvu konvertujeme kvôli tomu, lebo zobraziť legendu je možné len 
 pre rastrové dáta_
 
-__OBR1: Hydrologické skupiny pôd (1-A, 2-AB, 3-B, 4-BC, 5-C, 6-CD a 7-D) 
-pre časť záujmového územia__
+
+
+![Hydrologické skupiny pôd (1-A, 2-AB, 3-B, 4-BC, 5-C, 6-CD a 7-D) 
+pre časť záujmového územia](http://s30.postimg.org/i6l1kevgx/image.png)
 
 - [x] pridanie informácií o využití územia pre každú plochu pomocou prieniku 
 (_intersection_) s dátovou vrstvou o krajinnej pokrývke `Land_Use` 
@@ -149,6 +151,10 @@ d.legend raster=hpj_kpp_land_rst lines=25,thin=2 at=0,85,0,0
 
 ```
 __OBR3: Kódy CN pre každú elementárnu plochu krajinnej pokrývky v záujmovom území__
+
+- [x] porovnanie s údajmi `CN@PERMANENT`
+
+__OBr4: Histogram existujúcej a vytvorenej rastrovej vrstvy s kódmi CN
 
 - [?] import a zjednotenie vrstvy povodí s vrstvou `hpj_kpp_land`
 
