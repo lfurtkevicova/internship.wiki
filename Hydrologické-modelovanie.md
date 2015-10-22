@@ -104,7 +104,7 @@ v.to.rast input=hpj_kpp@SCS_CN output=hpj_kpp_rst use=attr attribute_column=Hydr
 ```
 
 _Obr. 1: Hydrologické skupiny pôd (1(A), 2(AB), 3(B), 4(BC), 5(C), 6(CD) a 7(D)) pre časť záujmového územia_
-<p><img src="http://s30.postimg.org/i6l1kevgx/image.png" align="center" width="900">
+<p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/1.png?raw=true" align="center" width="900">
 
 - [x] pridanie informácií o využití územia pre každú plochu pomocou prieniku 
 (_intersection_) s dátovou vrstvou o krajinnej pokrývke `Land_Use` 
@@ -123,7 +123,7 @@ skupine pre každú elementárnu plochu
 `db.select sql="select count(*) as comb_count from (select LU_HydrSk from hpj_kpp_land_1 group by LU_HydrSk)"`
 
 _Obr. 2: Zobrazenie časti atribútovej tabuľky a výpis počtu kombinácií krajinnej pokrývky a hydrologickej skupiny_
-<p><img src="http://s30.postimg.org/9zt1su5e9/image.png" align="center" width="900">
+<p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/2.png?raw=true" align="center" width="900">
  
 - [x] určenie odpovedajúcej hodnoty CN (import a následné pripojenie pomocou `v.db.join`)
  
@@ -146,12 +146,12 @@ d.legend raster=hpj_kpp_land_rst lines=25,thin=2 at=0,85,0,0
 
 ```
 _Obr. 3: Kódy CN pre každú elementárnu plochu krajinnej pokrývky v záujmovom území_ 
-<p><img src="http://s30.postimg.org/ebhnhucb5/image.png" align="center" width="900">
+<p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/3.png?raw=true" align="center" width="900">
 
 - [x] porovnanie s údajmi `CN@PERMANENT`
 
 _Obr. 4: Histogram existujúcej a vytvorenej rastrovej vrstvy s kódmi CN_
-<p><img src="http://s9.postimg.org/vip9qe67j/4_hist.png" width="700">
+<p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/4.png?raw=true" width="700">
 
 - [?] import a zjednotenie vrstvy povodí s vrstvou `hpj_kpp_land`
 
