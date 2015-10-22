@@ -103,7 +103,7 @@ v.to.rast input=hpj_kpp@SCS_CN output=hpj_kpp_rst use=attr attribute_column=Hydr
 
 ```
 
-_Obr. 1: Hydrologické skupiny pôd (1(A), 2(AB), 3(B), 4(BC), 5(C), 6(CD) a 7(D)) pre časť záujmového územia_
+_Obr. 1: Hydrologické skupiny pôd (1:A, 2:AB, 3:B, 4:BC, 5:C, 6:CD a 7:D) pre časť záujmového územia_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/1.png?raw=true" align="center" width="900">
 
 - [x] pridanie informácií o využití územia pre každú plochu pomocou prieniku 
