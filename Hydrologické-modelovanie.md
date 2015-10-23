@@ -7,6 +7,17 @@ __Zdroje__:
 
 __Teoretické východiská__
 
+Wikipédia : [Metóda CN kriviek](https://cs.wikipedia.org/wiki/Metoda_CN_k%C5%99ivek)
+
+- výpočty odtoku z povodia 
+- číslo CN krivky reprezentuje vlastnosť povodia (pôdne pomery, využitie územia 
+a predchádzajúce vlahové podmienky) a nadobúda hodnoty 30 (veľké straty) až 100
+- základné symboly:
+<br> A =  maximálna potenciálna strata na povodí - retencia (S)
+<br> Ia = počiatočná strata na povodí, keď ešte nedochádza k odtoku
+<br> Hs = zrážková výška (P) 
+<br> Ho = odtoková výška (R)
+  
 __Vstupné dáta:__
 
 * `hpj` - hlavné pôdne jednotky
@@ -158,6 +169,9 @@ _Obr. 4: Histogram existujúcej a vytvorenej rastrovej vrstvy s kódmi CN_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/4.png?raw=true" width="700">
 
 - [?] import a zjednotenie vrstvy povodí s vrstvou `hpj_kpp_land`
+
+- [x]  výpočet výmery, parametra `A` (maximálna strata) a parametra `I_a` (počiatočná 
+strata) pre každú elementárnu plochu
 
 ```
 v.db.addcolumn map=hpj_kpp_land columns="vymera double"
