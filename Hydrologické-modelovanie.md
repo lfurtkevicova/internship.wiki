@@ -13,24 +13,25 @@ Wikipédia : [Metóda CN kriviek](https://cs.wikipedia.org/wiki/Metoda_CN_k%C5%9
 - číslo CN krivky reprezentuje vlastnosť povodia (pôdne pomery, využitie územia 
 a predchádzajúce vlahové podmienky) a nadobúda hodnoty 30 (veľké straty) až 100
 - základné symboly:
-<br> A =  maximálna potenciálna strata na povodí, t.j. retencia
-<br> Ia = počiatočná strata na povodí, keď ešte nedochádza k odtoku
-<br> Hs = návrhová výška zrážky [mm]
-<br> Ho = výška priameho odtoku
-<br> Pp = výmera elementárnej plochy v m^2
-<br> Op = objem priameho odtoku
+<br> `A` =  maximálna potenciálna strata na povodí, t.j. retencia
+<br> `Ia` = počiatočná strata na povodí, keď ešte nedochádza k odtoku
+<br> `Hs` = návrhová výška zrážky [mm]
+<br> `Ho` = výška priameho odtoku
+<br> `Pp` = výmera elementárnej plochy v m^2
+<br> `Op` = objem priameho odtoku
 
 
-PLATÍ: pomer medzi skutočnou a maximálnou stratou z povodia _Op/A_ je rovnaký 
+__PLATÍ:__ 
+pomer medzi skutočnou a maximálnou stratou z povodia _Op/A_ je rovnaký 
 ako pomer odtoku a zrážky, ktorá je redukovaná o počiatočné straty _Ho/Hs-Ia_
 
 Postup:
 
-1. CN, Hs = konšt = 32 mm, určenie výmery pre elementárne plochy [m^2]
-2. výpočet A - f(CN)
-3. výpočet Ia - f(A)
-4. výpočet Ho - f(Hs,A)
-5. výpočet Op - f(Pp,Ho)
+1. `CN, Hs = konšt = 32 mm`, určenie výmery pre elementárne plochy [m^2]
+2. výpočet `A - f(CN)`
+3. výpočet `Ia - f(A)`
+4. výpočet `Ho - f(Hs,A)`
+5. výpočet `Op - f(Pp,Ho)`
  
   
 __Vstupné dáta:__
