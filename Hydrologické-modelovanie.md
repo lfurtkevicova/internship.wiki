@@ -195,12 +195,13 @@ _Obr. 5: Atribúty súvisiace s návrhovými zrážkami s rôznou dobou opakovan
 - [x] zjednotenie vrstvy `hpj_kpp_land` s vrstvou povodí `A07_Povodi_IV` 
 `v.overlay ainput=hpj_kpp_land binput=A07_Povodi_IV operator=or output=hpj_kpp_land_pov`
 
-Po zjednotíme vidíme, že došlo k rozdeleniu územia na menšie plochy. Presný počet možno 
+Po zjednotíme vidíme, že došlo k rozdeleniu územia na menšie plochy (87 237, 91 449). Presný počet možno 
 zistiť (overiť) použitím
  
-`db.select sql="select count (*) as elem_pocet from hpj_kpp_land_1"` (87 237)
-`db.select sql="select count (*) as elem_pocet from hpj_kpp_land_pov_1"` (91 449)
-
+```
+db.select sql="select count (*) as elem_pocet from hpj_kpp_land_1"
+db.select sql="select count (*) as elem_pocet from hpj_kpp_land_pov_1"
+```
 _Obr. 6: Počet elementárnych plôch pred a po zjednotení s vrstvou povodí_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/6.png?raw=true" width="500">
 
