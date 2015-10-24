@@ -222,7 +222,7 @@ v.to.rast input=hpj_kpp_land_pov output=HO use=attr attribute_column=HO
 v.to.rast input=hpj_kpp_land_pov output=OP use=attr attribute_column=OP
 ```
 
-_Výška v mm (vľavo) a objem v m<sub>3</sub> (vpravo) priameho odtoku pre elementárne plochy:_
+_Výška v mm (vľavo) a objem v m<sup>3</sup> (vpravo) priameho odtoku pre elementárne plochy:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/7.png?raw=true" width="700" alt="7">
 
 - [x] výpočet a zobrazenie priemerných hodnôt priameho odtoku pre jednotlivé povodia (potrebné nastaviť rozlíšenie výpočtového regiónu, prekopírovať mapu povodí do aktuálneho mapsetu a nastaviť vhodnú farebnosť výsledku)
@@ -242,7 +242,7 @@ r.colors map=OP_pov color=bcyr
 _Výpočet štatistických údajov pre každé povodie:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/8.png?raw=true" width="500" alt="8">
 
-_Priemerná výška odtoku v mm a priemerný objem odtoku v m<sub>3</sub> povodí v záujmovom území:_
+_Priemerná výška odtoku v mm a priemerný objem odtoku v m<sup>3</sup> povodí v záujmovom území:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/9.png?raw=true" width="700" alt="9">
 
 __Výstupné dáta:__
