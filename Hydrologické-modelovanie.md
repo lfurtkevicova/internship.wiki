@@ -11,7 +11,7 @@ Ide o výpočet odtokovej straty z povodia [[1][1]]. Číslo CN krivky reprezent
 <br> P<sub>p</sub> ... výmera elementárnej plochy v m<sup>2</sup>
 <br> O<sub>p</sub> ... objem priameho odtoku
 
-Platí, že pomer medzi skutočnou a maximálnou stratou z povodia je rovnaký ako pomer odtoku a zrážky, ktorá je redukovaná o počiatočné straty <p>
+Platí, že pomer medzi skutočnou a maximálnou stratou z povodia je rovnaký ako pomer odtoku a zrážky, ktorá je redukovaná o počiatočné straty
 
 ![equation](http://www.sciweavers.org/tex2img.php?eq=%5Cfrac%7BO_%7Bp%7D%7D%7BA%7D%20%3D%20%5Cfrac%7BH_%7Bo%7D%7D%7BH_%7Bs%7D-I_%7Ba%7D%7D%20&bc=White&fc=Black&im=jpg&fs=12&ff=modern&edit=0)
 
