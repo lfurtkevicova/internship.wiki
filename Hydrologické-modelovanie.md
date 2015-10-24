@@ -20,11 +20,9 @@ __Vstupné dáta:__
 
 * `hpj` - hlavné pôdne jednotky
 * `kpj` - komplexný prieskum pôd
-* `hpj_hydrsk.dbf`, `sum_kpp2hydrsk.dbf` - pomocné číselníky s hydrologickými skupinami 
-pôd
+* `hpj_hydrsk.dbf`, `sum_kpp2hydrsk.dbf` - pomocné číselníky s hydrologickými skupinami pôd
 * `Land_Use` - využitie územia
-* `A07_Povodi_IV` - povodia IV. rádu s návrhovými zrážkami H<sub>s</sub> (doba opakovania 5, 10, 20, 
-50 a 100 rokov)
+* `A07_Povodi_IV` - povodia IV. rádu s návrhovými zrážkami H<sub>s</sub> (doba opakovania 5, 10, 20, 50 a 100 rokov)
 
 __Navrhovaný postup:__
 
@@ -51,8 +49,7 @@ db.in.ogr input=hpj_hydrsk.dbf output=hpj_hydrsk
 db.in.ogr input=sum_kpp2hydrsk.dbf output=kpp_hydrsk
 ```
 
-- [x] prezretie obsahu importovaných číselníkov (tabuliek) v prostredí GRASS GIS, 
-prípadne ich stĺpcov
+- [x] prezretie obsahu importovaných číselníkov (tabuliek) v prostredí GRASS GIS, prípadne ich stĺpcov
 ```
 db.select table=hpj_hydrsk
 db.select table=kpp_hydrsk
@@ -61,11 +58,7 @@ db.columns table=hpj_hydrsk
 db.columns table=kpp_hydrsk
 ```
 
-- [x] v atribútovej tabuľke hlavných pôdnych jednotiek `hpj_hydrsk` je po importe dátový 
-typ atribútu _HPJ_ ako _type:DOUBLE PRECISION_ (príkaz `db.describe table=hpj_hydrsk`); 
-je potrebné prekonvertovať ho na celočíselný typ, t.j. _type:INTEGER_ (kvôli spájaniu 
-tabuliek a číselníkov pomocou _v.db.join_) - použitie __ALTER__ na vytvorenie atribútu 
-_HPJ_key_ a __UPDATE__ na naplnenie hodnôt atribútu
+- [x] v atribútovej tabuľke hlavných pôdnych jednotiek `hpj_hydrsk` je po importe dátový typ atribútu _HPJ_ ako _type:DOUBLE PRECISION_ (príkaz `db.describe table=hpj_hydrsk`); je potrebné prekonvertovať ho na celočíselný typ, t.j. _type:INTEGER_ (kvôli spájaniu tabuliek a číselníkov pomocou _v.db.join_) - použitie __ALTER__ na vytvorenie atribútu _HPJ_key_ a __UPDATE__ na naplnenie hodnôt atribútu
 ```
 db.execute sql="alter table hpj_hydrsk add column HPJ_key int"
 db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)"
@@ -75,11 +68,9 @@ db.execute sql="update hpj_hydrsk set HPJ_key = cast(HPJ as int)"
 
 `v.db.join map=hpj_kpp column=a_HPJ other_table=hpj_hydrsk other_column=HPJ_key`
 
-- [X] kontrola atribútov v tabuľke `hpj_kpp` po spojení 
-  (pri pohľade na atribútovú tabuľku vidíme, že obsahuje stĺpce z číselníka)
+- [X] kontrola atribútov v tabuľke `hpj_kpp` po spojení (pri pohľade na atribútovú tabuľku vidíme, že obsahuje stĺpce z číselníka)
 
-- [x] doplnenie chýbajúcich informácií o hydrologickej skupine (_HydrSk_) pomocou 
-  `kpp_hydrsk`; doplnenie zo stĺpca _First_Hydr_
+- [x] doplnenie chýbajúcich informácií o hydrologickej skupine (_HydrSk_) pomocou `kpp_hydrsk`; doplnenie zo stĺpca _First_Hydr_
 
 ```
 db.execute sql="UPDATE hpj_kpp_1 SET HydrSk = (
@@ -87,14 +78,11 @@ SELECT b.First_hydr FROM hpj_kpp_1 AS a JOIN kpp_hydrsk as b
 ON a.b_KPP = b.KPP) WHERE HydrSk IS NULL"
 ```
 
-- [x] prezretie informácií v atribútovej tabuľke `hpj_kpp` (SQL Query BUILDER,
- kontrola či všetky hodnoty o hydrologickej skupine sú vyplnené)
+- [x] prezretie informácií v atribútovej tabuľke `hpj_kpp` (SQL Query BUILDER, kontrola či všetky hodnoty o hydrologickej skupine sú vyplnené)
 
 `SELECT cat,HydrSk FROM hpj_kpp_1 WHERE hydrSk = "NULL"` 
 
-- [x] nastavenie farebnosti pre jednotlivé skupiny (kódy nemôžu byť použité, 
-lebo modul v.colors podporuje iba celočíselné hodnoty, preto je potrebné 
-vytvoriť nový atribút s jedinečnými hodnotami pre kódy - `HydrSk_key`)
+- [x] nastavenie farebnosti pre jednotlivé skupiny (kódy nemôžu byť použité, lebo modul v.colors podporuje iba celočíselné hodnoty, preto je potrebné vytvoriť nový atribút s jedinečnými hodnotami pre kódy - `HydrSk_key`)
 
 ```
 v.db.addcolumn map=hpj_kpp columns=HydrSk_key int
@@ -107,8 +95,7 @@ update hpj_kpp_1 set HydrSk_key = 5 where HydrSk = 'C';
 update hpj_kpp_1 set HydrSk_key = 6 where HydrSk = 'CD';
 update hpj_kpp_1 set HydrSk_key = 7 where HydrSk = 'D'"
 ```
-- [x] príprava vlastnej farebnej stupnice pre jednotlivé kategórie; textový 
-súbor `colors.txt`:
+- [x] príprava vlastnej farebnej stupnice pre jednotlivé kategórie; textový súbor `colors.txt`:
 
 ```
 1 red
@@ -121,9 +108,7 @@ súbor `colors.txt`:
 ```
 
 - [x] nastavenie výpočtového regiónu (napr. `hpj_kpp`), konverzia 
-vektorovej vrstvy na rastrovú, priradenie farebnej škály a doplnenie 
-mimorámových údajov: legenda a mierka (_pozn.: vektorovú vrstvu konvertujeme kvôli tomu, 
-lebo zobraziť legendu je možné len pre rastrové dáta_)
+vektorovej vrstvy na rastrovú, priradenie farebnej škály a doplnenie mimorámových údajov: legenda a mierka (_pozn.: vektorovú vrstvu konvertujeme kvôli tomu, lebo zobraziť legendu je možné len pre rastrové dáta_)
 
 ```
 g.region vector=hpj_kpp@SCS_CN
@@ -212,15 +197,16 @@ v.db.update map=hpj_kpp_land_pov column=I_a value="0.2 * A"
 
 **4.** a **5.**
 
-__!__ V ďalších krokoch budeme uvažovať priemerný úhrn návrhovej zrážky (H<sub>s</sub> = 32 mm)
-Pri úhrne s dobou opakovania 2 roky (atribút H_002_120) či doby 5, 10, 20, 50 alebo 100 rokov 
-by bol postup obdobný.  
+_Pozn._ V ďalších krokoch budeme uvažovať priemerný úhrn návrhovej zrážky (H<sub>s</sub> = 32 mm)
+Pri úhrne s dobou opakovania 2 roky (atribút H_002_120) či doby 5, 10, 20, 50 alebo 100 rokov by bol postup obdobný.  
 
 Je potrebné overiť či každá návrhová výška zrážky H<sub>s</sub> je väčšia ako počiatočná strata I<sub>a</sub>. Výsledok dotazu by mal byť rovný nule. Inak bude výsledný objem odtoku pre povodie nulový.
 
 `db.select sql="select count(*) as pocet from hpj_kpp_land_pov_1 where ((32 < I_a) or (b_H_002_120 < I_a))"`
 
 __???__
+
+- [x]  pridanie nových stĺpcov do atribútovej tabuľky `hpj_kpp_land_pov`, výpočet H<sub>o</sub> a následne O<sub>p</sub> 
 
 ```
 v.db.addcolumn map=hpj_kpp_land_pov columns="HO double, OP double"
@@ -236,7 +222,7 @@ v.to.rast input=hpj_kpp_land_pov output=HO use=attr attribute_column=HO
 v.to.rast input=hpj_kpp_land_pov output=OP use=attr attribute_column=OP
 ```
 
-_Výška v mm (vľavo) a objem v m^3 (vpravo) priameho odtoku pre elementárne plochy:_
+_Výška v mm (vľavo) a objem v m<sub>3</sub> (vpravo) priameho odtoku pre elementárne plochy:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/7.png?raw=true" width="700" alt="7">
 
 - [x] výpočet a zobrazenie priemerných hodnôt priameho odtoku pre jednotlivé povodia (potrebné nastaviť rozlíšenie výpočtového regiónu, prekopírovať mapu povodí do aktuálneho mapsetu a nastaviť vhodnú farebnosť výsledku)
@@ -267,6 +253,13 @@ __Výstupné dáta:__
 * `hpj_kpp_land_rast` - raster s kódmi _CN_
 * `HO`/`HO_pov` - raster s hodnotami výšky odtoku v mm pre elementárne plochy/pre povodia
 * `OP`/`OP_pov` - raster s hodnotami objemu odtoku v m<sub>3</sub> pre elementárne plochy/pre povodia
+
+***
+
+__Postup spracovania v Quantum GIS, verzia 2.10__:
+
+
+
 
 __Použité zdroje__:
 
