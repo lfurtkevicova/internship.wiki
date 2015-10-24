@@ -1,33 +1,23 @@
-__Zdroje__:
-
-* [Školení GRASS GIS pro pokročilé](http://training.gismentors.eu/grass-gis-pokrocily/hydrologie/scs-cn.html)
-* [Index of /~landa/gis-zp-skoleni](http://geo102.fsv.cvut.cz/~landa/gis-zp-skoleni/)
-
 #### 1. Metóda SCS CN 
 
 __Teoretické východiská__
 
-Wikipédia : [Metóda CN kriviek](https://cs.wikipedia.org/wiki/Metoda_CN_k%C5%99ivek)
+Ide o výpočet odtokovej straty z povodia [[1][1]]. Číslo CN krivky reprezentuje vlastnosť povodia (pôdne pomery, využitie územia a predchádzajúce vlahové podmienky) a nadobúda hodnoty 30 (veľké straty) až 100.
+<br>Základné symboly:
+<br> A  ...  maximálna potenciálna strata z povodia, t.j. retencia
+<br> I<sub>a</sub> ... počiatočná strata z povodia, keď ešte nedochádza k odtoku
+<br> H<sub>s</sub> ... návrhová výška zrážky v mm
+<br> H<sub>o</sub> ... výška priameho odtoku
+<br> P<sub>p</sub> ... výmera elementárnej plochy v m<sup>2</sup>
+<br> O<sub>p</sub> ... objem priameho odtoku
 
-- výpočty odtoku z povodia 
-- číslo CN krivky reprezentuje vlastnosť povodia (pôdne pomery, využitie územia 
-a predchádzajúce vlahové podmienky) a nadobúda hodnoty 30 (veľké straty) až 100
-- základné symboly:
-<br> `A` =  maximálna potenciálna strata na povodí, t.j. retencia
-<br> `Ia` = počiatočná strata na povodí, keď ešte nedochádza k odtoku
-<br> `Hs` = návrhová výška zrážky [mm]
-<br> `Ho` = výška priameho odtoku
-<br> `Pp` = výmera elementárnej plochy v m^2
-<br> `Op` = objem priameho odtoku
+Platí, že pomer medzi skutočnou a maximálnou stratou z povodia je rovnaký ako pomer odtoku a zrážky, ktorá je redukovaná o počiatočné straty <p>
 
-
-__PLATÍ:__ 
-pomer medzi skutočnou a maximálnou stratou z povodia _Op/A_ je rovnaký 
-ako pomer odtoku a zrážky, ktorá je redukovaná o počiatočné straty _Ho/Hs-Ia_
+![equation](http://www.sciweavers.org/tex2img.php?eq=%5Cfrac%7BO_%7Bp%7D%7D%7BA%7D%20%3D%20%5Cfrac%7BH_%7Bo%7D%7D%7BH_%7Bs%7D-I_%7Ba%7D%7D%20&bc=White&fc=Black&im=jpg&fs=12&ff=modern&edit=0)
 
 Postup:
 
-1. `CN, Hs = konšt = 32 mm`, určenie výmery pre elementárne plochy [m^2]
+1. `CN, Hs = konšt = 32 mm`, určenie výmery pre elementárne plochy v m<sup>2</sup>
 2. výpočet `A - f(CN)`
 3. výpočet `Ia - f(A)`
 4. výpočet `Ho - f(Hs,A)`
@@ -276,3 +266,12 @@ __Výstupné dáta:__
 * `hpj_kpp_land_rast` - raster s kódmi _CN_
 * `HO`/`HO_pov` - raster s hodnotami výšky odtoku v mm pre elementárne plochy/pre povodia
 * `OP`/`OP_pov` - raster s hodnotami objemu odtoku v m^3 pre elementárne plochy/pre povodia
+
+__Zdroje__:
+
+* [Školení GRASS GIS pro pokročilé](http://training.gismentors.eu/grass-gis-pokrocily/hydrologie/scs-cn.html)
+* [Index of /~landa/gis-zp-skoleni](http://geo102.fsv.cvut.cz/~landa/gis-zp-skoleni/)
+* Wikipédia : [Metóda CN kriviek](https://cs.wikipedia.org/wiki/Metoda_CN_k%C5%99ivek)
+* [HYDRO.upol.cz](http://hydro.upol.cz/?page_id=15)
+
+[1]: http://hydro.upol.cz/?page_id=15        "1"
