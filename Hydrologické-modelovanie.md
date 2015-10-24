@@ -134,13 +134,11 @@ v.to.rast input=hpj_kpp@SCS_CN output=hpj_kpp_rst use=attr attribute_column=Hydr
 _Hydrologické skupiny pôd (1:A, 2:AB, 3:B, 4:BC, 5:C, 6:CD a 7:D) pre časť záujmového územia:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/1.png?raw=true" align="center" width="700" alt="1">
 
-- [x] pridanie informácií o využití územia pre každú plochu pomocou prieniku 
-(_intersection_) s dátovou vrstvou o krajinnej pokrývke `Land_Use` 
+- [x] pridanie informácií o využití územia pre každú plochu pomocou prieniku (_intersection_) s dátovou vrstvou o krajinnej pokrývke `Land_Use` 
 
 `v.overlay ainput=hpj_kpp binput=land_use operator=and output=hpj_kpp_land`
 
-- [x] pridanie stĺpca `LU_HydrSk` s informáciami o využití územia a hydrologickej 
-skupine pre každú elementárnu plochu (hodnoty budú v tvare "VyužitieÚzemia_KodHydrologickejSkupiny")
+- [x] pridanie stĺpca `LU_HydrSk` s informáciami o využití územia a hydrologickej skupine pre každú elementárnu plochu (hodnoty budú v tvare "VyužitieÚzemia_KodHydrologickejSkupiny")
 
 `v.db.addcolumn map=hpj_kpp_land columns="LU_HydrSk text"`
 `db.execute sql="update hpj_kpp_land_1 set LU_HydrSk = b_LandUse || '_' || a_HydrSk"`
@@ -159,8 +157,7 @@ db.in.ogr input=LU_CN.xls output=lu_cn
 v.db.join map=hpj_kpp_land column=LU_HydrSk other_table=lu_cn other_column=LU_HydrSk
 ```
 
-- [x] výsledné informácie v atribútovej tabuľke (kód hydrologickej skupiny, kód
-krajinnej pokrývky a kód CN):
+- [x] výsledné informácie v atribútovej tabuľke (kód hydrologickej skupiny, kód krajinnej pokrývky a kód CN):
 
 `SELECT cat,a_HydrSk,b_LandUse,CN FROM hpj_kpp_land_1`
 
@@ -180,9 +177,7 @@ _Kódy CN pre každú elementárnu plochu krajinnej pokrývky v záujmovom územ
 _Histogram existujúcej a vytvorenej rastrovej vrstvy s kódmi CN:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/4.png?raw=true" width="500" alt="4">
 
-Atribútová tabuľka vrstvy povodí obsahuje údaje o návrhových zrážkach s dobou opakovania 
-5, 10, 20, 50 a 100 rokov. Je potrebné pridať tieto informácie ku každej elementárnej 
-ploche.
+Atribútová tabuľka vrstvy povodí obsahuje údaje o návrhových zrážkach s dobou opakovania 5, 10, 20, 50 a 100 rokov. Je potrebné pridať tieto informácie ku každej elementárnej ploche.
 
 _Atribúty súvisiace s návrhovými zrážkami s rôznou dobou opakovania:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/5.png?raw=true" width="500" alt="5">
@@ -202,11 +197,10 @@ _Počet elementárnych plôch pred a po zjednotení s vrstvou povodí:_
 
 **2.** a **3.**
 
-Pre každú elementárnu plochu vypočítame jej výmeru, parameter `A` (maximálna strata) 
-a parameter `I_a` (počiatočná strata, čo je 5% z `A`)
+Pre každú elementárnu plochu vypočítame jej výmeru, parameter A (maximálna strata) a parameter I<sub>a</sub> (počiatočná strata, čo je 5% z A)
 
 - [x]  pridanie nových stĺpcov do atribútovej tabuľky `hpj_kpp_land_pov`, výpočet výmery, 
-parametra `A` a parametra `I_a`
+parametra A a parametra I<sub>a</sub>
 
 ```
 v.db.addcolumn map=hpj_kpp_land_pov columns="vymera double,A double,I_a double"
@@ -218,12 +212,11 @@ v.db.update map=hpj_kpp_land_pov column=I_a value="0.2 * A"
 
 **4.** a **5.**
 
-__!__ V ďalších krokoch budeme uvažovať priemerný úhrn návrhovej zrážky (Hs = 32 mm)
+__!__ V ďalších krokoch budeme uvažovať priemerný úhrn návrhovej zrážky (H<sub>s</sub> = 32 mm)
 Pri úhrne s dobou opakovania 2 roky (atribút H_002_120) či doby 5, 10, 20, 50 alebo 100 rokov 
 by bol postup obdobný.  
 
-Je potrebné overiť či každá návrhová výška zrážky (Hs) je väčšia ako počiatočná strata (Ia). 
-Výsledok dotazu by mal byť rovný nule. Inak bude výsledný objem odtoku pre povodie nulový.
+Je potrebné overiť či každá návrhová výška zrážky H<sub>s</sub> je väčšia ako počiatočná strata I<sub>a</sub>. Výsledok dotazu by mal byť rovný nule. Inak bude výsledný objem odtoku pre povodie nulový.
 
 `db.select sql="select count(*) as pocet from hpj_kpp_land_pov_1 where ((32 < I_a) or (b_H_002_120 < I_a))"`
 
@@ -263,7 +256,7 @@ r.colors map=OP_pov color=bcyr
 _Výpočet štatistických údajov pre každé povodie:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/8.png?raw=true" width="500" alt="8">
 
-_Priemerná výška odtoku v mm a priemerný objem odtoku v m^3 povodí v záujmovom území:_
+_Priemerná výška odtoku v mm a priemerný objem odtoku v m<sub>3</sub> povodí v záujmovom území:_
 <p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/9.png?raw=true" width="700" alt="9">
 
 __Výstupné dáta:__
@@ -273,7 +266,7 @@ __Výstupné dáta:__
 * `hpj_kpp_rst` - raster s kódmi _HydrSk_ 
 * `hpj_kpp_land_rast` - raster s kódmi _CN_
 * `HO`/`HO_pov` - raster s hodnotami výšky odtoku v mm pre elementárne plochy/pre povodia
-* `OP`/`OP_pov` - raster s hodnotami objemu odtoku v m^3 pre elementárne plochy/pre povodia
+* `OP`/`OP_pov` - raster s hodnotami objemu odtoku v m<sub>3</sub> pre elementárne plochy/pre povodia
 
 __Použité zdroje__:
 
