@@ -252,7 +252,7 @@ __Výstupné dáta:__
 * `hpj_kpp_rst` - raster s kódmi _HydrSk_ 
 * `hpj_kpp_land_rast` - raster s kódmi _CN_
 * `HO`/`HO_pov` - raster s hodnotami výšky odtoku v mm pre elementárne plochy/pre povodia
-* `OP`/`OP_pov` - raster s hodnotami objemu odtoku v m<sub>3</sub> pre elementárne plochy/pre povodia
+* `OP`/`OP_pov` - raster s hodnotami objemu odtoku v m<sup>3</sup> pre elementárne plochy/pre povodia
 
 ***
 
