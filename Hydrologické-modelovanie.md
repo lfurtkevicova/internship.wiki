@@ -33,7 +33,7 @@ __Navrhovaný postup:__
 5. výpočet parametra O<sub>p</sub>, ktorý je funkciou P<sub>p</sub> a H<sub>o</sub>
 
 _Grafická schéma postupu:_
-<p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/1.png?raw=true" align="center" width="700" alt="schema">
+<p><img src="https://github.com/lfurtkevicova/internship/blob/master/images/hydrology/schema.PNG?raw=true" align="center" width="650" alt="schema">
 
 __Postup spracovania v GRASS GIS__:
 
