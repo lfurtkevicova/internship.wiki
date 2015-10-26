@@ -111,8 +111,8 @@ update hpj_kpp_1 set HydrSk_key = 7 where HydrSk = 'D'"
 vektorovej vrstvy na rastrovú, priradenie farebnej škály a doplnenie mimorámových údajov: legenda a mierka (_pozn.: vektorovú vrstvu konvertujeme kvôli tomu, lebo zobraziť legendu je možné len pre rastrové dáta_)
 
 ```
-g.region vector=hpj_kpp@SCS_CN
-v.to.rast input=hpj_kpp@SCS_CN output=hpj_kpp_rst use=attr attribute_column=HydrSk_key
+g.region vector=hpj_kpp
+v.to.rast input=hpj_kpp output=hpj_kpp_rst use=attr attribute_column=HydrSk_key
 
 ```
 
@@ -151,7 +151,6 @@ v.db.join map=hpj_kpp_land column=LU_HydrSk other_table=lu_cn other_column=LU_Hy
 g.region vector=hpj_kpp_land
 v.to.rast input=hpj_kpp_land output=hpj_kpp_land_rst use=attr attribute_column=CN
 r.colors -e map=hpj_kpp_land_rst color=aspectcolr
-d.legend raster=hpj_kpp_land_rst lines=25,thin=2 at=0,85,0,0
 
 ```
 _Kódy CN pre každú elementárnu plochu krajinnej pokrývky v záujmovom území:_ 
