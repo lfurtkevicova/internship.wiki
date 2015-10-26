@@ -19,7 +19,7 @@ Platí, že pomer medzi skutočnou a maximálnou stratou z povodia je rovnaký a
 __Vstupné dáta:__
 
 * `hpj` - hlavné pôdne jednotky
-* `kpj` - komplexný prieskum pôd
+* `kpp` - komplexný prieskum pôd
 * `hpj_hydrsk.dbf`, `sum_kpp2hydrsk.dbf` - pomocné číselníky s hydrologickými skupinami pôd
 * `Land_Use` - využitie územia
 * `A07_Povodi_IV` - povodia IV. rádu s návrhovými zrážkami H<sub>s</sub> (doba opakovania 5, 10, 20, 50 a 100 rokov)
