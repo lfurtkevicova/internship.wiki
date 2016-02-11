@@ -1,3 +1,0 @@
-* GRASS GIS modeler 
-* Modelbuilder v ArcGIS
-* ...
